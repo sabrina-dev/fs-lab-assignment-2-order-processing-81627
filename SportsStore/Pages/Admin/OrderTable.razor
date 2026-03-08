@@ -1,0 +1,68 @@
+<div class="ss-order-section ss-admin-card">
+    <div class="ss-admin-card-header">
+        <span class="ss-admin-card-title">@TableTitle</span>
+        <span class="ss-badge @(ButtonLabel == "Ship" ? "ss-badge-warning" : "ss-badge-success")">
+            @(Orders?.Count() ?? 0) orders
+        </span>
+    </div>
+
+    <table class="ss-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Zip</th>
+                <th>Product</th>
+                <th>Qty</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Orders?.Count() > 0) {
+                @foreach (Order o in Orders) {
+                    <tr>
+                        <td style="font-weight:500;">@o.Name</td>
+                        <td style="color:var(--muted-foreground);">@o.Zip</td>
+                        <td colspan="2"></td>
+                        <td>
+                            <button class="ss-btn @(ButtonLabel == "Ship" ? "ss-btn-primary" : "ss-btn-secondary") ss-btn-sm"
+                                    @onclick="@(e => OrderSelected.InvokeAsync(o.OrderID))">
+                                @ButtonLabel
+                            </button>
+                        </td>
+                    </tr>
+                    @foreach (CartLine line in o.Lines) {
+                        <tr>
+                            <td colspan="2"></td>
+                            <td style="color:var(--muted-foreground); font-size:0.8rem;">
+                                @line.Product.Name
+                            </td>
+                            <td style="color:var(--muted-foreground); font-size:0.8rem;">
+                                @line.Quantity
+                            </td>
+                            <td></td>
+                        </tr>
+                    }
+                }
+            } else {
+                <tr>
+                    <td colspan="5" class="empty-cell">No orders.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@code {
+
+    [Parameter]
+    public string TableTitle { get; set; } = "Orders";
+
+    [Parameter]
+    public IEnumerable<Order> Orders { get; set; } = Enumerable.Empty<Order>();
+
+    [Parameter]
+    public string ButtonLabel { get; set; } = "Ship";
+
+    [Parameter]
+    public EventCallback<int> OrderSelected { get; set; }
+}

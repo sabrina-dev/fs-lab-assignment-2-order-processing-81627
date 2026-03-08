@@ -1,0 +1,16 @@
+@model IEnumerable<string>
+
+<div class="ss-category-pills">
+    <a class="ss-btn @(ViewBag.SelectedCategory == null ? "ss-btn-primary" : "ss-btn-outline")"
+       asp-action="Index" asp-controller="Home" asp-route-category="">
+        All
+    </a>
+    @foreach (string category in Model ?? Enumerable.Empty<string>()) {
+        <a class="ss-btn @(category == ViewBag.SelectedCategory ? "ss-btn-primary" : "ss-btn-outline")"
+           asp-action="Index" asp-controller="Home"
+           asp-route-category="@category"
+           asp-route-productPage="1">
+            @category
+        </a>
+    }
+</div>

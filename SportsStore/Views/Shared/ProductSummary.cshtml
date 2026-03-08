@@ -1,0 +1,40 @@
+@model Product
+
+@{
+    // Determine category CSS class for the gradient placeholder
+    var catClass = (Model?.Category ?? "").ToLower() switch {
+        "watersports" => "cat-watersports",
+        "soccer"      => "cat-soccer",
+        "chess"       => "cat-chess",
+        _             => "cat-default"
+    };
+}
+
+<div class="ss-product-card animate-fade-up">
+    <!-- Image area: square aspect-ratio gradient placeholder -->
+    <div class="ss-product-img-wrap">
+        <div class="ss-img-placeholder @catClass">
+            @Model?.Category
+        </div>
+    </div>
+
+    <!-- Card body -->
+    <div class="ss-product-body">
+        <p class="ss-product-category">@Model?.Category</p>
+        <p class="ss-product-name">@Model?.Name</p>
+        <p style="font-size:0.8rem; color:var(--muted-foreground); margin-bottom:0.75rem; flex:1;">
+            @Model?.Description
+        </p>
+        <div class="ss-product-footer">
+            <span class="ss-product-price">@Model?.Price.ToString("c")</span>
+            <form id="@Model?.ProductID" asp-page="/Cart" method="post">
+                <input type="hidden" asp-for="ProductID" />
+                <input type="hidden" name="returnUrl"
+                       value="@ViewContext.HttpContext.Request.PathAndQuery()" />
+                <button type="submit" class="ss-btn ss-btn-primary ss-btn-sm">
+                    Add to Cart
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
