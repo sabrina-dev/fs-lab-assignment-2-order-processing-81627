@@ -47,7 +47,7 @@ namespace SportsStore.Controllers {
                         "Redirecting to Stripe Checkout for OrderId {OrderId} with SessionId {SessionId}",
                         order.OrderID, order.SessionId);
 
-                    Response.Headers.Add("Location", session.Url);
+                    Response.Headers.Location = session.Url;
                     return new StatusCodeResult(303);
                 } catch (Exception ex) {
                     logger.LogError(ex,
