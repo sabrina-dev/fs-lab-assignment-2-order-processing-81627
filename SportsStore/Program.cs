@@ -9,12 +9,8 @@ using Microsoft.AspNetCore.Identity;
 var builder = WebApplication.CreateBuilder(args);
 
 // Configure Serilog
-builder.Host.UseSerilog((context, services, configuration) =>
-    configuration
-        .ReadFrom.Configuration(context.Configuration)
-        .Enrich.FromLogContext()
-        .Enrich.WithProperty("Environment", context.HostingEnvironment.EnvironmentName)
-        .Enrich.WithProperty("MachineName", System.Environment.MachineName));
+builder.Host.UseSerilog((context, configuration) =>
+    configuration.ReadFrom.Configuration(context.Configuration));
 
 builder.Services.AddControllersWithViews();
 
@@ -44,10 +40,6 @@ builder.Services.AddIdentity<IdentityUser, IdentityRole>()
 StripeConfiguration.ApiKey = builder.Configuration["Stripe:SecretKey"];
 
 var app = builder.Build();
-
-Log.Information("Application starting up in {Environment} on {MachineName}",
-    app.Environment.EnvironmentName,
-    System.Environment.MachineName);
 
 if (app.Environment.IsProduction()) {
     app.UseExceptionHandler("/error");
@@ -86,6 +78,6 @@ app.MapBlazorHub();
 app.MapFallbackToPage("/admin/{*catchall}", "/Admin/Index");
 
 SeedData.EnsurePopulated(app);
-await IdentitySeedData.EnsurePopulated(app);
+IdentitySeedData.EnsurePopulated(app);
 
 app.Run();

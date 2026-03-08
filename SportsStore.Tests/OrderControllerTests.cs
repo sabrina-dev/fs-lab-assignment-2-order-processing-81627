@@ -1,8 +1,10 @@
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Extensions.Logging;
 using Moq;
 using SportsStore.Controllers;
 using SportsStore.Models;
+using SportsStore.Services;
 using Xunit;
 
 namespace SportsStore.Tests {
@@ -17,8 +19,15 @@ namespace SportsStore.Tests {
             Cart cart = new Cart();
             // Arrange - create the order
             Order order = new Order();
+            // Arrange - create a mock logger and Stripe service
+            var mockLogger = new Mock<ILogger<OrderController>>();
+            var mockStripeService = new Mock<IStripePaymentService>();
             // Arrange - create an instance of the controller
-            OrderController target = new OrderController(mock.Object, cart, NullLogger<OrderController>.Instance);
+            OrderController target = new OrderController(
+                mock.Object,
+                cart,
+                mockLogger.Object,
+                mockStripeService.Object);
 
             // Act
             ViewResult? result = target.Checkout(order) as ViewResult;
@@ -39,8 +48,15 @@ namespace SportsStore.Tests {
             // Arrange - create a cart with one item
             Cart cart = new Cart();
             cart.AddItem(new Product(), 1);
+            // Arrange - create a mock logger and Stripe service
+            var mockLogger = new Mock<ILogger<OrderController>>();
+            var mockStripeService = new Mock<IStripePaymentService>();
             // Arrange - create an instance of the controller
-            OrderController target = new OrderController(mock.Object, cart, NullLogger<OrderController>.Instance);
+            OrderController target = new OrderController(
+                mock.Object,
+                cart,
+                mockLogger.Object,
+                mockStripeService.Object);
             // Arrange - add an error to the model
             target.ModelState.AddModelError("error", "error");
 
@@ -61,18 +77,43 @@ namespace SportsStore.Tests {
             Mock<IOrderRepository> mock = new Mock<IOrderRepository>();
             // Arrange - create a cart with one item
             Cart cart = new Cart();
-            cart.AddItem(new Product { Price = 10 }, 1);
+            cart.AddItem(new Product(), 1);
+            // Arrange - create a mock logger and Stripe service
+            var mockLogger = new Mock<ILogger<OrderController>>();
+            var mockStripeService = new Mock<IStripePaymentService>();
+            mockStripeService.Setup(s => s.CreateCheckoutSession(
+                    It.IsAny<Order>(),
+                    It.IsAny<IEnumerable<CartLine>>(),
+                    It.IsAny<string>()))
+                .Returns(new Stripe.Checkout.Session {
+                    Id = "test_session",
+                    Url = "https://example.com/checkout"
+                });
             // Arrange - create an instance of the controller
-            OrderController target = new OrderController(mock.Object, cart, NullLogger<OrderController>.Instance);
+            OrderController target = new OrderController(
+                mock.Object,
+                cart,
+                mockLogger.Object,
+                mockStripeService.Object);
 
-            // Act - try to checkout (Stripe redirect will not complete in unit test context,
-            // but the order must be saved before the Stripe call)
-            try {
-                target.Checkout(new Order());
-            } catch { /* Stripe API call expected to fail in test environment */ }
+            // Arrange - provide a fake HttpContext so Request.Scheme/Host are available
+            target.ControllerContext = new ControllerContext {
+                HttpContext = new DefaultHttpContext {
+                    Request = {
+                        Scheme = "https",
+                        Host = new HostString("testhost")
+                    }
+                }
+            };
 
-            // Assert - check that the order has been stored at least once (before Stripe redirect)
+            // Act - try to checkout
+            StatusCodeResult? result =
+                    target.Checkout(new Order()) as StatusCodeResult;
+
+            // Assert - check that the order has been stored at least once
             mock.Verify(m => m.SaveOrder(It.IsAny<Order>()), Times.AtLeastOnce);
+            // Assert - check that the method is returning a 303 redirect to Stripe
+            Assert.Equal(303, result?.StatusCode);
         }
     }
 }

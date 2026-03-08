@@ -1,90 +1,53 @@
-@page
+﻿@page
 @model CartModel
 
-<div class="ss-cart-page">
-    <h1 class="ss-cart-title">Your Cart</h1>
+<h2>Your cart</h2>
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Quantity</th>
+            <th>Item</th>
+            <th class="text-right">Price</th>
+            <th class="text-right">Subtotal</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var line in Model?.Cart?.Lines ?? Enumerable.Empty<CartLine>()) {
+            <tr>
+                <td class="text-center">@line.Quantity</td>
+                <td class="text-left">@line.Product.Name</td>
+                <td class="text-right">@line.Product.Price.ToString("c")</td>
+                <td class="text-right">
+                    @((line.Quantity * line.Product.Price).ToString("c"))
+                </td>
+                <td class="text-center">
+                    <form asp-page-handler="Remove" method="post">
+                        <input type="hidden" name="ProductID"
+                               value="@line.Product.ProductID" />
+                        <input type="hidden" name="returnUrl"
+                               value="@Model?.ReturnUrl" />
+                        <button type="submit" class="btn btn-sm btn-danger">
+                            Remove
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+    <tfoot>
+        <tr>
+            <td colspan="3" class="text-right">Total:</td>
+            <td class="text-right">
+                @Model?.Cart?.ComputeTotalValue().ToString("c")
+            </td>
+        </tr>
+    </tfoot>
+</table>
 
-    @if (!(Model?.Cart?.Lines.Any() ?? false)) {
-        <!-- Empty state -->
-        <div class="ss-cart-empty">
-            <svg width="64" height="64" viewBox="0 0 24 24" fill="none"
-                 stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
-                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
-            </svg>
-            <p>Your cart is empty.</p>
-            <a class="ss-btn ss-btn-primary" href="@Model?.ReturnUrl">Continue Shopping</a>
-        </div>
-    } else {
-        <div class="ss-cart-layout">
-            <!-- Items list -->
-            <div>
-                @foreach (var line in Model?.Cart?.Lines ?? Enumerable.Empty<CartLine>()) {
-                    var catClass = (line.Product.Category ?? "").ToLower() switch {
-                        "watersports" => "cat-watersports",
-                        "soccer"      => "cat-soccer",
-                        "chess"       => "cat-chess",
-                        _             => "cat-default"
-                    };
-                    <div class="ss-cart-item">
-                        <!-- Thumbnail -->
-                        <div class="ss-cart-item-img ss-img-placeholder @catClass"
-                             style="width:4rem;height:4rem;border-radius:0.375rem;flex-shrink:0;">
-                        </div>
-                        <!-- Details -->
-                        <div style="flex:1;">
-                            <p class="ss-cart-item-name">@line.Product.Name</p>
-                            <p class="ss-cart-item-qty">Qty: @line.Quantity</p>
-                        </div>
-                        <!-- Subtotal -->
-                        <div style="text-align:right; flex-shrink:0;">
-                            <p class="ss-cart-item-price">
-                                @((line.Quantity * line.Product.Price).ToString("c"))
-                            </p>
-                            <p style="font-size:0.75rem; color:var(--muted-foreground);">
-                                @line.Product.Price.ToString("c") each
-                            </p>
-                        </div>
-                        <!-- Remove -->
-                        <form asp-page-handler="Remove" method="post" style="flex-shrink:0;">
-                            <input type="hidden" name="ProductID" value="@line.Product.ProductID" />
-                            <input type="hidden" name="returnUrl" value="@Model?.ReturnUrl" />
-                            <button type="submit" class="ss-btn ss-btn-ghost ss-btn-icon"
-                                    title="Remove item">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
-                                     stroke="currentColor" stroke-width="2"
-                                     stroke-linecap="round" stroke-linejoin="round">
-                                    <line x1="18" y1="6" x2="6" y2="18"/>
-                                    <line x1="6" y1="6" x2="18" y2="18"/>
-                                </svg>
-                            </button>
-                        </form>
-                    </div>
-                }
-            </div>
-
-            <!-- Summary sidebar -->
-            <div class="ss-cart-summary-box">
-                <p class="ss-cart-summary-title">Order Summary</p>
-                @foreach (var line in Model?.Cart?.Lines ?? Enumerable.Empty<CartLine>()) {
-                    <div class="ss-cart-row">
-                        <span>@line.Product.Name &times; @line.Quantity</span>
-                        <span>@((line.Quantity * line.Product.Price).ToString("c"))</span>
-                    </div>
-                }
-                <div class="ss-cart-total-row">
-                    <span>Total</span>
-                    <span>@Model?.Cart?.ComputeTotalValue().ToString("c")</span>
-                </div>
-                <div class="ss-cart-actions">
-                    <a class="ss-btn ss-btn-primary" asp-action="Checkout" asp-controller="Order">
-                        Checkout
-                    </a>
-                    <a class="ss-btn ss-btn-outline" href="@Model?.ReturnUrl">
-                        Continue Shopping
-                    </a>
-                </div>
-            </div>
-        </div>
-    }
+<div class="text-center">
+    <a class="btn btn-primary" href="@Model?.ReturnUrl">Continue shopping</a>
+    <a class="btn btn-primary" asp-action="Checkout" asp-controller="Order">
+        Checkout
+    </a>
 </div>

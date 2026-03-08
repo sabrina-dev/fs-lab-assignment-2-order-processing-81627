@@ -36,10 +36,6 @@ namespace SportsStore.Controllers {
                 order.Lines = cart.Lines.ToArray();
                 repository.SaveOrder(order);
 
-                var orderTotal = cart.ComputeTotalValue();
-                logger.LogInformation("Order created with ID {OrderId} and total {OrderTotal}",
-                    order.OrderID, orderTotal);
-
                 try {
                     var domain = $"{Request.Scheme}://{Request.Host}";
                     Session session = stripePaymentService.CreateCheckoutSession(order, cart.Lines, domain);
@@ -51,7 +47,7 @@ namespace SportsStore.Controllers {
                         "Redirecting to Stripe Checkout for OrderId {OrderId} with SessionId {SessionId}",
                         order.OrderID, order.SessionId);
 
-                    Response.Headers.Location = session.Url;
+                    Response.Headers.Add("Location", session.Url);
                     return new StatusCodeResult(303);
                 } catch (Exception ex) {
                     logger.LogError(ex,
@@ -69,19 +65,17 @@ namespace SportsStore.Controllers {
         }
 
         public IActionResult PaymentSuccess(int orderId, string sessionId) {
-            try {
-                var order = repository.Orders.FirstOrDefault(o => o.OrderID == orderId);
-                if (order != null && order.SessionId == sessionId) {
+            var order = repository.Orders.FirstOrDefault(o => o.OrderID == orderId);
+            if (order != null && order.SessionId == sessionId) {
+                try {
                     Session session = stripePaymentService.GetSession(sessionId);
 
                     if (session.PaymentStatus == "paid") {
                         order.PaymentIntentId = session.PaymentIntentId;
                         repository.SaveOrder(order);
-
                         logger.LogInformation(
                             "Payment successful for OrderId {OrderId} with PaymentIntentId {PaymentIntentId} and SessionId {SessionId}",
                             order.OrderID, order.PaymentIntentId, sessionId);
-
                         cart.Clear();
                         return RedirectToPage("/Completed", new { orderId = order.OrderID });
                     }
@@ -89,14 +83,14 @@ namespace SportsStore.Controllers {
                     logger.LogWarning(
                         "Payment status not paid for OrderId {OrderId} and SessionId {SessionId}. Status was {Status}.",
                         orderId, sessionId, session.PaymentStatus);
-                } else {
-                    logger.LogWarning(
-                        "Payment verification failed for OrderId {OrderId} and SessionId {SessionId}: order not found or SessionId mismatch.",
+                } catch (Exception ex) {
+                    logger.LogError(ex,
+                        "Error verifying payment for OrderId {OrderId} and SessionId {SessionId}",
                         orderId, sessionId);
                 }
-            } catch (Exception ex) {
-                logger.LogError(ex,
-                    "Error verifying payment for OrderId {OrderId} and SessionId {SessionId}",
+            } else {
+                logger.LogWarning(
+                    "Payment verification failed for OrderId {OrderId} and SessionId {SessionId}: order not found or SessionId mismatch.",
                     orderId, sessionId);
             }
 

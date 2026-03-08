@@ -1,17 +1,15 @@
-@model Cart
+﻿@model Cart
 
-@{
-    int itemCount = Model?.Lines.Sum(x => x.Quantity) ?? 0;
-}
-
-<a class="ss-cart-btn" asp-page="/Cart"
-   asp-route-returnurl="@ViewContext.HttpContext.Request.PathAndQuery()">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
-         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
-        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
-    </svg>
-    @if (itemCount > 0) {
-        <span class="ss-cart-badge">@itemCount</span>
+<div class="">
+    @if (Model?.Lines.Count() > 0) {
+        <small class="navbar-text">
+            <b>Your cart:</b>
+            @Model?.Lines.Sum(x => x.Quantity) item(s)
+            @Model?.ComputeTotalValue().ToString("c")
+        </small>
     }
-</a>
+    <a class="btn btn-sm btn-secondary navbar-btn" asp-page="/Cart" 
+       asp-route-returnurl="@ViewContext.HttpContext.Request.PathAndQuery()">
+        <i class="fa fa-shopping-cart"></i>
+    </a>
+</div>
