@@ -2,7 +2,6 @@ using Serilog;
 using Stripe;
 using Microsoft.EntityFrameworkCore;
 using SportsStore.Models;
-using SportsStore.Services;
 
 using Microsoft.AspNetCore.Identity;
 
@@ -28,7 +27,6 @@ builder.Services.AddSession();
 builder.Services.AddScoped<Cart>(sp => SessionCart.GetCart(sp));
 builder.Services.AddSingleton<IHttpContextAccessor, HttpContextAccessor>();
 builder.Services.AddServerSideBlazor();
-builder.Services.AddScoped<IStripePaymentService, StripePaymentService>();
 
 builder.Services.AddDbContext<AppIdentityDbContext>(options =>
     options.UseSqlServer(
