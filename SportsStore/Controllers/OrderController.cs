@@ -1,18 +1,25 @@
 using Microsoft.AspNetCore.Mvc;
 using SportsStore.Models;
+using SportsStore.Services;
 using Stripe.Checkout;
 
 namespace SportsStore.Controllers {
 
     public class OrderController : Controller {
-        private IOrderRepository repository;
-        private Cart cart;
-        private ILogger<OrderController> logger;
+        private readonly IOrderRepository repository;
+        private readonly Cart cart;
+        private readonly ILogger<OrderController> logger;
+        private readonly IStripePaymentService stripePaymentService;
 
-        public OrderController(IOrderRepository repoService, Cart cartService, ILogger<OrderController> logService) {
+        public OrderController(
+            IOrderRepository repoService,
+            Cart cartService,
+            ILogger<OrderController> logService,
+            IStripePaymentService stripePaymentService) {
             repository = repoService;
             cart = cartService;
             logger = logService;
+            this.stripePaymentService = stripePaymentService;
         }
 
         public ViewResult Checkout() {
@@ -29,37 +36,32 @@ namespace SportsStore.Controllers {
                 order.Lines = cart.Lines.ToArray();
                 repository.SaveOrder(order);
 
-                // Set up Stripe session
-                var domain = $"{Request.Scheme}://{Request.Host}";
-                var options = new SessionCreateOptions
-                {
-                    LineItems = cart.Lines.Select(line => new SessionLineItemOptions
-                    {
-                        PriceData = new SessionLineItemPriceDataOptions
-                        {
-                            UnitAmount = (long)(line.Product.Price * 100), // Stripe expects amounts in cents
-                            Currency = "usd",
-                            ProductData = new SessionLineItemPriceDataProductDataOptions
-                            {
-                                Name = line.Product.Name,
-                            },
-                        },
-                        Quantity = line.Quantity,
-                    }).ToList(),
-                    Mode = "payment",
-                    SuccessUrl = domain + $"/Order/PaymentSuccess?orderId={order.OrderID}&sessionId={{CHECKOUT_SESSION_ID}}",
-                    CancelUrl = domain + $"/Order/PaymentCancel?orderId={order.OrderID}",
-                };
+                var orderTotal = cart.ComputeTotalValue();
+                logger.LogInformation("Order created with ID {OrderId} and total {OrderTotal}",
+                    order.OrderID, orderTotal);
 
-                var service = new SessionService();
-                Session session = service.Create(options);
+                try {
+                    var domain = $"{Request.Scheme}://{Request.Host}";
+                    Session session = stripePaymentService.CreateCheckoutSession(order, cart.Lines, domain);
 
-                order.SessionId = session.Id;
-                repository.SaveOrder(order); // Save Session ID
+                    order.SessionId = session.Id;
+                    repository.SaveOrder(order); // Save Session ID
 
-                logger.LogInformation("Redirecting to Stripe Checkout for OrderId: {OrderId}", order.OrderID);
-                Response.Headers.Add("Location", session.Url);
-                return new StatusCodeResult(303);
+                    logger.LogInformation(
+                        "Redirecting to Stripe Checkout for OrderId {OrderId} with SessionId {SessionId}",
+                        order.OrderID, order.SessionId);
+
+                    Response.Headers.Location = session.Url;
+                    return new StatusCodeResult(303);
+                } catch (Exception ex) {
+                    logger.LogError(ex,
+                        "Error during checkout for OrderId {OrderId}",
+                        order.OrderID);
+
+                    ModelState.AddModelError("",
+                        "There was a problem initiating payment. Please try again.");
+                    return View(order);
+                }
             } else {
                 logger.LogWarning("Checkout failed due to model validation errors");
                 return View();
@@ -67,20 +69,37 @@ namespace SportsStore.Controllers {
         }
 
         public IActionResult PaymentSuccess(int orderId, string sessionId) {
-            var order = repository.Orders.FirstOrDefault(o => o.OrderID == orderId);
-            if (order != null && order.SessionId == sessionId) {
-                var service = new SessionService();
-                Session session = service.Get(sessionId);
+            try {
+                var order = repository.Orders.FirstOrDefault(o => o.OrderID == orderId);
+                if (order != null && order.SessionId == sessionId) {
+                    Session session = stripePaymentService.GetSession(sessionId);
 
-                if (session.PaymentStatus == "paid") {
-                    order.PaymentIntentId = session.PaymentIntentId;
-                    repository.SaveOrder(order);
-                    logger.LogInformation("Payment successful for OrderId: {OrderId}", order.OrderID);
-                    cart.Clear();
-                    return RedirectToPage("/Completed", new { orderId = order.OrderID });
+                    if (session.PaymentStatus == "paid") {
+                        order.PaymentIntentId = session.PaymentIntentId;
+                        repository.SaveOrder(order);
+
+                        logger.LogInformation(
+                            "Payment successful for OrderId {OrderId} with PaymentIntentId {PaymentIntentId} and SessionId {SessionId}",
+                            order.OrderID, order.PaymentIntentId, sessionId);
+
+                        cart.Clear();
+                        return RedirectToPage("/Completed", new { orderId = order.OrderID });
+                    }
+
+                    logger.LogWarning(
+                        "Payment status not paid for OrderId {OrderId} and SessionId {SessionId}. Status was {Status}.",
+                        orderId, sessionId, session.PaymentStatus);
+                } else {
+                    logger.LogWarning(
+                        "Payment verification failed for OrderId {OrderId} and SessionId {SessionId}: order not found or SessionId mismatch.",
+                        orderId, sessionId);
                 }
+            } catch (Exception ex) {
+                logger.LogError(ex,
+                    "Error verifying payment for OrderId {OrderId} and SessionId {SessionId}",
+                    orderId, sessionId);
             }
-            logger.LogWarning("Payment verification failed for OrderId: {OrderId}", orderId);
+
             return RedirectToAction("Checkout");
         }
 

@@ -1,21 +1,31 @@
-﻿@page "/admin/orders"
+@page "/admin/orders"
 @inherits OwningComponentBase<IOrderRepository>
 
-<OrderTable TableTitle="Unshipped Orders" 
+<OrderTable TableTitle="Unshipped Orders"
         Orders="UnshippedOrders" ButtonLabel="Ship" OrderSelected="ShipOrder" />
-<OrderTable TableTitle="Shipped Orders" 
-       Orders="ShippedOrders" ButtonLabel="Reset" OrderSelected="ResetOrder" />
-<button class="btn btn-info" @onclick="@(e => UpdateData())">Refresh Data</button>
+
+<OrderTable TableTitle="Shipped Orders"
+        Orders="ShippedOrders" ButtonLabel="Reset" OrderSelected="ResetOrder" />
+
+<div style="margin-top:0.5rem;">
+    <button class="ss-btn ss-btn-secondary" @onclick="@(e => UpdateData())">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+             style="margin-right:0.35rem;">
+            <polyline points="23 4 23 10 17 10"/>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+        </svg>
+        Refresh Data
+    </button>
+</div>
 
 @code {
 
     public IOrderRepository Repository => Service;
 
     public IEnumerable<Order> AllOrders { get; set; } = Enumerable.Empty<Order>();
-    public IEnumerable<Order> UnshippedOrders { get; set; } 
-        = Enumerable.Empty<Order>();
-    public IEnumerable<Order> ShippedOrders { get; set; } 
-        = Enumerable.Empty<Order>();
+    public IEnumerable<Order> UnshippedOrders { get; set; } = Enumerable.Empty<Order>();
+    public IEnumerable<Order> ShippedOrders { get; set; } = Enumerable.Empty<Order>();
 
     protected async override Task OnInitializedAsync() {
         await UpdateData();

@@ -1,11 +1,118 @@
-﻿@model ProductsListViewModel
+@model ProductsListViewModel
 
-@foreach (var p in Model?.Products ?? Enumerable.Empty<Product>()) {
-    <partial name="ProductSummary" model="p" />
+@* ── Hero ─────────────────────────────────────────────────────── *@
+<section class="ss-hero animate-fade-in">
+    <div class="ss-hero-bg"></div>
+    <div class="ss-hero-content">
+        <p class="ss-hero-eyebrow">&#9889; PREMIUM SPORTS EQUIPMENT</p>
+        <h1 class="ss-hero-title leading-tight">
+            Unlock Your<br />
+            <span class="text-gradient">Potential</span>
+        </h1>
+        <p class="ss-hero-sub">
+            Discover top-tier sports gear engineered for peak performance.
+            From the field to the water — find your edge.
+        </p>
+        <div class="ss-hero-ctas">
+            <a class="ss-btn ss-btn-primary ss-btn-lg glow-primary"
+               asp-action="Index" asp-controller="Home">
+                Shop Now
+            </a>
+            <a class="ss-btn ss-btn-outline ss-btn-lg"
+               asp-action="Index" asp-controller="Home" asp-route-category="Watersports">
+                Explore Gear
+            </a>
+        </div>
+    </div>
+</section>
+
+@* ── Features Strip ───────────────────────────────────────────── *@
+<section class="ss-features">
+    <div class="ss-features-grid">
+        <div class="ss-feature-item animate-fade-up anim-delay-1">
+            <div class="ss-feature-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                </svg>
+            </div>
+            <div>
+                <p class="ss-feature-title">Peak Performance</p>
+                <p class="ss-feature-desc">Gear engineered for athletes who demand the very best.</p>
+            </div>
+        </div>
+        <div class="ss-feature-item animate-fade-up anim-delay-2">
+            <div class="ss-feature-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </div>
+            <div>
+                <p class="ss-feature-title">Free Shipping</p>
+                <p class="ss-feature-desc">Complimentary delivery on every order, no minimum required.</p>
+            </div>
+        </div>
+        <div class="ss-feature-item animate-fade-up anim-delay-3">
+            <div class="ss-feature-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+            </div>
+            <div>
+                <p class="ss-feature-title">Quality Guarantee</p>
+                <p class="ss-feature-desc">Every product is tested and backed by our 30-day return policy.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+@* ── Featured Gear (first 3 products) ────────────────────────── *@
+@{
+    var featured = Model?.Products?.Take(3) ?? Enumerable.Empty<Product>();
 }
+<section class="ss-section" style="padding-bottom:2rem;">
+    <div class="ss-section-header">
+        <div>
+            <p class="ss-section-eyebrow">CURATED</p>
+            <h2 class="ss-section-title">Featured Gear</h2>
+        </div>
+        <a class="ss-section-link" asp-action="Index" asp-controller="Home">
+            View All &rarr;
+        </a>
+    </div>
+    <div class="ss-product-grid">
+        @foreach (var p in featured) {
+            <partial name="ProductSummary" model="p" />
+        }
+    </div>
+</section>
 
-<div page-model="@Model?.PagingInfo" page-action="Index" page-classes-enabled="true"
-     page-class="btn" page-class-normal="btn-outline-dark"
-     page-class-selected="btn-primary" page-url-category="@Model?.CurrentCategory!"
-     class="btn-group pull-right m-1">
-</div>
+@* ── All Products Section ─────────────────────────────────────── *@
+<section style="padding-bottom:4rem;">
+    <div class="ss-section-header">
+        <div>
+            <p class="ss-section-eyebrow">ALL GEAR</p>
+            <h2 class="ss-section-title">
+                @(Model?.CurrentCategory != null ? Model.CurrentCategory : "Full Collection")
+            </h2>
+        </div>
+    </div>
+    <div class="ss-product-grid">
+        @foreach (var p in Model?.Products ?? Enumerable.Empty<Product>()) {
+            <partial name="ProductSummary" model="p" />
+        }
+    </div>
+
+    @* Pagination *@
+    <div class="ss-pagination">
+        <div page-model="@Model?.PagingInfo" page-action="Index"
+             page-classes-enabled="true"
+             page-class="ss-btn"
+             page-class-normal="ss-btn-outline"
+             page-class-selected="ss-btn-primary"
+             page-url-category="@Model?.CurrentCategory!">
+        </div>
+    </div>
+</section>

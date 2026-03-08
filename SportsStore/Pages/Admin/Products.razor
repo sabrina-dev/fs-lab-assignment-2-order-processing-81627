@@ -1,53 +1,69 @@
-﻿@page "/admin/products"
+@page "/admin/products"
 @page "/admin"
 @inherits OwningComponentBase<IStoreRepository>
 
-<table class="table table-sm table-striped table-bordered">
-    <thead>
-        <tr>
-            <th>ID</th><th>Name</th>
-            <th>Category</th><th>Price</th><td/>
-        </tr>
-    </thead>
-    <tbody>
-        @if (ProductData?.Count() > 0) {
-            @foreach (Product p in ProductData) {
+<div class="ss-admin-card">
+    <div class="ss-admin-card-header">
+        <span class="ss-admin-card-title">Products</span>
+        <NavLink class="ss-btn ss-btn-primary ss-btn-sm" href="/admin/products/create">
+            + Create
+        </NavLink>
+    </div>
+
+    <table class="ss-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (ProductData?.Count() > 0) {
+                @foreach (Product p in ProductData) {
+                    <tr>
+                        <td class="id-cell">@p.ProductID</td>
+                        <td>@p.Name</td>
+                        <td>
+                            <span class="ss-badge ss-badge-secondary">@p.Category</span>
+                        </td>
+                        <td style="color:var(--primary); font-weight:600;">
+                            @p.Price.ToString("c")
+                        </td>
+                        <td>
+                            <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+                                <NavLink class="ss-btn ss-btn-secondary ss-btn-sm"
+                                         href="@GetDetailsUrl(p.ProductID ?? 0)">
+                                    Details
+                                </NavLink>
+                                <NavLink class="ss-btn ss-btn-outline ss-btn-sm"
+                                         href="@GetEditUrl(p.ProductID ?? 0)">
+                                    Edit
+                                </NavLink>
+                                <button class="ss-btn ss-btn-destructive ss-btn-sm"
+                                        @onclick="@(e => DeleteProduct(p))">
+                                    Delete
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            } else {
                 <tr>
-                    <td>@p.ProductID</td>
-                    <td>@p.Name</td>
-                    <td>@p.Category</td>
-                    <td>@p.Price.ToString("c")</td>
-                    <td>
-                        <NavLink class="btn btn-info btn-sm"
-                                 href="@GetDetailsUrl(p.ProductID ?? 0)">
-                            Details
-                        </NavLink>
-                        <NavLink class="btn btn-warning btn-sm"
-                                 href="@GetEditUrl(p.ProductID ?? 0)">
-                            Edit
-                        </NavLink>
-                        <button class="btn btn-danger btn-sm"
-                                 @onclick="@(e => DeleteProduct(p))">
-                            Delete
-                        </button>
-                    </td>
+                    <td colspan="5" class="empty-cell">No products found.</td>
                 </tr>
             }
-        } else {
-            <tr>
-                <td colspan="5" class="text-center">No Products</td>
-            </tr>
-        }
-    </tbody>
-</table>
-
-<NavLink class="btn btn-primary" href="/admin/products/create">Create</NavLink>
+        </tbody>
+    </table>
+</div>
 
 @code {
 
     public IStoreRepository Repository => Service;
 
-    public IEnumerable<Product> ProductData { get; set; } 
+    public IEnumerable<Product> ProductData { get; set; }
         = Enumerable.Empty<Product>();
 
     protected async override Task OnInitializedAsync() {

@@ -7,7 +7,7 @@ namespace SportsStore.Models {
         private const string adminUser = "Admin";
         private const string adminPassword = "Secret123$";
 
-        public static async void EnsurePopulated(IApplicationBuilder app) {
+        public static async Task EnsurePopulated(IApplicationBuilder app) {
 
             AppIdentityDbContext context = app.ApplicationServices
                 .CreateScope().ServiceProvider
@@ -20,7 +20,7 @@ namespace SportsStore.Models {
                 .CreateScope().ServiceProvider
                 .GetRequiredService<UserManager<IdentityUser>>();
 
-            IdentityUser user = await userManager.FindByNameAsync(adminUser);
+            IdentityUser? user = await userManager.FindByNameAsync(adminUser);
             if (user == null) {
                 user = new IdentityUser("Admin");
                 user.Email = "admin@example.com";

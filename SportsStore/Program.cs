@@ -2,14 +2,19 @@ using Serilog;
 using Stripe;
 using Microsoft.EntityFrameworkCore;
 using SportsStore.Models;
+using SportsStore.Services;
 
 using Microsoft.AspNetCore.Identity;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Configure Serilog
-builder.Host.UseSerilog((context, configuration) =>
-    configuration.ReadFrom.Configuration(context.Configuration));
+builder.Host.UseSerilog((context, services, configuration) =>
+    configuration
+        .ReadFrom.Configuration(context.Configuration)
+        .Enrich.FromLogContext()
+        .Enrich.WithProperty("Environment", context.HostingEnvironment.EnvironmentName)
+        .Enrich.WithProperty("MachineName", System.Environment.MachineName));
 
 builder.Services.AddControllersWithViews();
 
@@ -27,6 +32,7 @@ builder.Services.AddSession();
 builder.Services.AddScoped<Cart>(sp => SessionCart.GetCart(sp));
 builder.Services.AddSingleton<IHttpContextAccessor, HttpContextAccessor>();
 builder.Services.AddServerSideBlazor();
+builder.Services.AddScoped<IStripePaymentService, StripePaymentService>();
 
 builder.Services.AddDbContext<AppIdentityDbContext>(options =>
     options.UseSqlServer(
@@ -38,6 +44,10 @@ builder.Services.AddIdentity<IdentityUser, IdentityRole>()
 StripeConfiguration.ApiKey = builder.Configuration["Stripe:SecretKey"];
 
 var app = builder.Build();
+
+Log.Information("Application starting up in {Environment} on {MachineName}",
+    app.Environment.EnvironmentName,
+    System.Environment.MachineName);
 
 if (app.Environment.IsProduction()) {
     app.UseExceptionHandler("/error");
@@ -76,6 +86,6 @@ app.MapBlazorHub();
 app.MapFallbackToPage("/admin/{*catchall}", "/Admin/Index");
 
 SeedData.EnsurePopulated(app);
-IdentitySeedData.EnsurePopulated(app);
+await IdentitySeedData.EnsurePopulated(app);
 
 app.Run();

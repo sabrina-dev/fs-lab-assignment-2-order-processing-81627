@@ -1,33 +1,60 @@
-﻿@model LoginModel
+@model LoginModel
 @{ Layout = null; }
 <!DOCTYPE html>
 <html>
 <head>
-    <meta name="viewport" content="width=device-width" />
-    <title>SportsStore</title>
-    <link href="/lib/bootstrap/css/bootstrap.min.css" rel="stylesheet" />    
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SportsStore — Sign In</title>
+    <link href="/lib/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="/css/site.css" rel="stylesheet" />
 </head>
 <body>
-    <div class="bg-dark text-white p-2">
-        <span class="navbar-brand ml-2">SPORTS STORE</span>
-    </div>
-    <div class="m-1 p-1">
-        <div class="text-danger" asp-validation-summary="All"></div>
+<div class="ss-login-page">
 
-        <form asp-action="Login" asp-controller="Account" method="post">
-            <input type="hidden" asp-for="ReturnUrl" />
-            <div class="form-group">
-                <label asp-for="Name"></label>
-                <div asp-validation-for="Name" class="text-danger"></div>
-                <input asp-for="Name" class="form-control" />
-            </div>
-            <div class="form-group">
-                <label asp-for="Password"></label>
-                <div asp-validation-for="Password" class="text-danger"></div>
-                <input asp-for="Password" type="password" class="form-control" />
-            </div>
-            <button class="btn btn-primary mt-2" type="submit">Log In</button>
-        </form>
+    <!-- Mini header -->
+    <div class="ss-login-header">
+        <a class="ss-navbar-brand" href="/">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2.2"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </svg>
+            <span>SPORTS<span class="accent">STORE</span></span>
+        </a>
     </div>
+
+    <!-- Centered form card -->
+    <div class="ss-login-body">
+        <div class="ss-login-card animate-fade-up">
+
+            <div asp-validation-summary="All" class="ss-validation-summary"></div>
+
+            <h2 class="ss-login-title">Welcome back</h2>
+            <p class="ss-login-sub">Sign in to your account to continue.</p>
+
+            <form asp-action="Login" asp-controller="Account" method="post">
+                <input type="hidden" asp-for="ReturnUrl" />
+
+                <div class="ss-form-group">
+                    <label class="ss-label" asp-for="Name">Username</label>
+                    <div asp-validation-for="Name" class="ss-field-error"></div>
+                    <input asp-for="Name" class="ss-input" placeholder="Enter username" autocomplete="username" />
+                </div>
+
+                <div class="ss-form-group">
+                    <label class="ss-label" asp-for="Password">Password</label>
+                    <div asp-validation-for="Password" class="ss-field-error"></div>
+                    <input asp-for="Password" type="password" class="ss-input"
+                           placeholder="Enter password" autocomplete="current-password" />
+                </div>
+
+                <button class="ss-btn ss-btn-primary glow-primary"
+                        style="width:100%; margin-top:0.5rem;" type="submit">
+                    Log In
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
 </body>
 </html>

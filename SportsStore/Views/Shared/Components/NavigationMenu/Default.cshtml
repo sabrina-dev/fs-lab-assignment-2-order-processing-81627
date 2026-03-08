@@ -1,13 +1,12 @@
-﻿@model IEnumerable<string>
+@model IEnumerable<string>
 
-<div class="d-grid gap-2">
-    <a class="btn btn-outline-secondary"asp-action="Index"
-       asp-controller="Home" asp-route-category="">
-        Home
+<div class="ss-category-pills">
+    <a class="ss-btn @(ViewBag.SelectedCategory == null ? "ss-btn-primary" : "ss-btn-outline")"
+       asp-action="Index" asp-controller="Home" asp-route-category="">
+        All
     </a>
     @foreach (string category in Model ?? Enumerable.Empty<string>()) {
-        <a class="btn @(category == ViewBag.SelectedCategory 
-                ? "btn-primary": "btn-outline-secondary")"
+        <a class="ss-btn @(category == ViewBag.SelectedCategory ? "ss-btn-primary" : "ss-btn-outline")"
            asp-action="Index" asp-controller="Home"
            asp-route-category="@category"
            asp-route-productPage="1">
