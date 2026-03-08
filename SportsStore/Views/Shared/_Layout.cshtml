@@ -1,46 +1,29 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html>
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width" />
     <title>SportsStore</title>
-    <link href="/lib/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="/lib/bootstrap/css/bootstrap.min.css" rel="stylesheet" />    
     <link href="/lib/font-awesome/css/all.min.css" rel="stylesheet" />
-    <link href="/css/site.css" rel="stylesheet" />
 </head>
 <body>
-
-    <nav class="ss-navbar">
-        <div class="ss-container">
-            <!-- Brand -->
-            <a class="ss-navbar-brand" asp-action="Index" asp-controller="Home">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
-                     stroke="currentColor" stroke-width="2.2"
-                     stroke-linecap="round" stroke-linejoin="round">
-                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
-                </svg>
-                <span>SPORTS<span class="accent">STORE</span></span>
-            </a>
-
-            <!-- Nav links -->
-            <div class="ss-nav-links">
-                <a class="ss-nav-link" asp-action="Index" asp-controller="Home">Home</a>
-                <a class="ss-nav-link" asp-action="Index" asp-controller="Home">Shop</a>
-            </div>
-
-            <!-- Right side: cart -->
-            <div class="ss-navbar-right">
-                <vc:cart-summary />
+    <div class="bg-dark text-white p-2">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col navbar-brand">SPORTS STORE</div>
+                <div class="col-6 navbar-text text-end">
+                    <vc:cart-summary />
+                </div>
             </div>
         </div>
-    </nav>
-
-    <!-- Category nav + content -->
-    <main>
-        <div class="ss-container" style="padding-top:1.5rem; padding-bottom:3rem;">
+    </div>
+    <div class="row m-1 p-1">
+        <div id="categories" class="col-3">
             <vc:navigation-menu />
+        </div>
+        <div class="col-9">
             @RenderBody()
         </div>
-    </main>
-
+    </div>
 </body>
 </html>

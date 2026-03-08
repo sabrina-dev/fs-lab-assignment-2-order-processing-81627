@@ -1,5 +1,4 @@
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Logging.Abstractions;
+﻿using Microsoft.AspNetCore.Mvc;
 using Moq;
 using SportsStore.Controllers;
 using SportsStore.Models;
@@ -18,7 +17,7 @@ namespace SportsStore.Tests {
             // Arrange - create the order
             Order order = new Order();
             // Arrange - create an instance of the controller
-            OrderController target = new OrderController(mock.Object, cart, NullLogger<OrderController>.Instance);
+            OrderController target = new OrderController(mock.Object, cart);
 
             // Act
             ViewResult? result = target.Checkout(order) as ViewResult;
@@ -40,7 +39,7 @@ namespace SportsStore.Tests {
             Cart cart = new Cart();
             cart.AddItem(new Product(), 1);
             // Arrange - create an instance of the controller
-            OrderController target = new OrderController(mock.Object, cart, NullLogger<OrderController>.Instance);
+            OrderController target = new OrderController(mock.Object, cart);
             // Arrange - add an error to the model
             target.ModelState.AddModelError("error", "error");
 
@@ -61,18 +60,18 @@ namespace SportsStore.Tests {
             Mock<IOrderRepository> mock = new Mock<IOrderRepository>();
             // Arrange - create a cart with one item
             Cart cart = new Cart();
-            cart.AddItem(new Product { Price = 10 }, 1);
+            cart.AddItem(new Product(), 1);
             // Arrange - create an instance of the controller
-            OrderController target = new OrderController(mock.Object, cart, NullLogger<OrderController>.Instance);
+            OrderController target = new OrderController(mock.Object, cart);
 
-            // Act - try to checkout (Stripe redirect will not complete in unit test context,
-            // but the order must be saved before the Stripe call)
-            try {
-                target.Checkout(new Order());
-            } catch { /* Stripe API call expected to fail in test environment */ }
+            // Act - try to checkout
+            RedirectToPageResult? result =
+                    target.Checkout(new Order()) as RedirectToPageResult;
 
-            // Assert - check that the order has been stored at least once (before Stripe redirect)
-            mock.Verify(m => m.SaveOrder(It.IsAny<Order>()), Times.AtLeastOnce);
+            // Assert - check that the order has been stored
+            mock.Verify(m => m.SaveOrder(It.IsAny<Order>()), Times.Once);
+            // Assert - check that the method is redirecting to the Completed action
+            Assert.Equal("/Completed", result?.PageName);
         }
     }
 }
