@@ -1,0 +1,616 @@
+﻿Commit Message: refactor config
+Date: 2026-02-23 06:00
+Files:
+- .github/workflows/ci.yml
+- SportsSln.sln
+
+Commit Message: fix test
+Date: 2026-02-23 19:00
+Files:
+- SportsStore.Tests/CartPageTests.cs
+- SportsStore.Tests/CartTests.cs
+- SportsStore.Tests/HomeControllerTests.cs
+
+Commit Message: update test
+Date: 2026-02-24 03:00
+Files:
+- SportsStore.Tests/NavigationMenuViewComponentTests.cs
+- SportsStore.Tests/OrderControllerTests.cs
+- SportsStore.Tests/PageLinkTagHelperTests.cs
+- SportsStore.Tests/SportsStore.Tests.csproj
+
+Commit Message: improve component
+Date: 2026-02-24 16:00
+Files:
+- SportsStore/Components/CartSummaryViewComponent.cs
+- SportsStore/Components/NavigationMenuViewComponent.cs
+- SportsStore/Controllers/AccountController.cs
+
+Commit Message: add api
+Date: 2026-02-25 05:00
+Files:
+- SportsStore/Controllers/HomeController.cs
+- SportsStore/Controllers/OrderController.cs
+
+Commit Message: remove config
+Date: 2026-02-25 13:00
+Files:
+- SportsStore/Dockerfile
+- SportsStore/Infrastructure/PageLinkTagHelper.cs
+- SportsStore/Infrastructure/SessionExtensions.cs
+- SportsStore/Infrastructure/UrlExtensions.cs
+
+Commit Message: fix module
+Date: 2026-02-26 02:00
+Files:
+- SportsStore/Migrations/20211113171958_Initial.Designer.cs
+- SportsStore/Migrations/20211113171958_Initial.cs
+
+Commit Message: refactor api
+Date: 2026-02-27 02:00
+Files:
+- SportsStore/Migrations/20211114190633_Orders.Designer.cs
+- SportsStore/Migrations/20211114190633_Orders.cs
+- SportsStore/Migrations/20211115075608_ShippedOrders.Designer.cs
+- SportsStore/Migrations/20211115075608_ShippedOrders.cs
+
+Commit Message: add test
+Date: 2026-02-28 02:00
+Files:
+- SportsStore/Migrations/20260307221302_AddStripePaymentFields.Designer.cs
+- SportsStore/Migrations/20260307221302_AddStripePaymentFields.cs
+
+Commit Message: remove api
+Date: 2026-03-02 02:00
+Files:
+- SportsStore/Migrations/AppIdentityDb/20211115092008_Initial.Designer.cs
+- SportsStore/Migrations/AppIdentityDb/20211115092008_Initial.cs
+
+Commit Message: fix api
+Date: 2026-03-02 08:00
+Files:
+- SportsStore/Migrations/AppIdentityDb/AppIdentityDbContextModelSnapshot.cs
+- SportsStore/Migrations/StoreDbContextModelSnapshot.cs
+- SportsStore/Models/AppIdentityDbContext.cs
+
+Commit Message: remove api
+Date: 2026-03-04 08:00
+Files:
+- SportsStore/Models/Cart.cs
+- SportsStore/Models/EFOrderRepository.cs
+
+Commit Message: improve api
+Date: 2026-03-04 21:00
+Files:
+- SportsStore/Models/EFStoreRepository.cs
+- SportsStore/Models/IOrderRepository.cs
+- SportsStore/Models/IStoreRepository.cs
+- SportsStore/Models/IdentitySeedData.cs
+
+Commit Message: update api
+Date: 2026-03-05 10:00
+Files:
+- SportsStore/Models/Order.cs
+- SportsStore/Models/Product.cs
+- SportsStore/Models/SeedData.cs
+- SportsStore/Models/SessionCart.cs
+
+Commit Message: improve api
+Date: 2026-03-06 10:00
+Files:
+- SportsStore/Models/StoreDbContext.cs
+- SportsStore/Models/ViewModels/LoginModel.cs
+
+Commit Message: add api
+Date: 2026-03-06 23:00
+Files:
+- SportsStore/Models/ViewModels/PagingInfo.cs
+- SportsStore/Models/ViewModels/ProductsListViewModel.cs
+
+Commit Message: fix component
+Date: 2026-03-08 23:00
+Files:
+- SportsStore/Pages/Admin/AdminLayout.razor
+- SportsStore/Pages/Admin/Details.razor
+- SportsStore/Pages/Admin/Editor.razor
+
+Commit Message: refactor component
+Date: 2026-03-09 12:00
+Files:
+- SportsStore/Pages/Admin/IdentityUsers.cshtml
+- SportsStore/Pages/Admin/IdentityUsers.cshtml.cs
+- SportsStore/Pages/Admin/Index.cshtml
+- SportsStore/Pages/Admin/OrderTable.razor
+
+Commit Message: add component
+Date: 2026-03-11 12:00
+Files:
+- SportsStore/Pages/Admin/Orders.razor
+- SportsStore/Pages/Admin/Products.razor
+- SportsStore/Pages/Admin/Routed.razor
+- SportsStore/Pages/Admin/_Imports.razor
+
+Commit Message: update component
+Date: 2026-03-12 01:00
+Files:
+- SportsStore/Pages/Cart.cshtml
+- SportsStore/Pages/Cart.cshtml.cs
+- SportsStore/Pages/Completed.cshtml
+- SportsStore/Pages/Completed.cshtml.cs
+
+Commit Message: remove component
+Date: 2026-03-13 01:00
+Files:
+- SportsStore/Pages/Error.cshtml
+- SportsStore/Pages/Error.cshtml.cs
+- SportsStore/Pages/_CartLayout.cshtml
+
+Commit Message: update component
+Date: 2026-03-13 14:00
+Files:
+- SportsStore/Pages/_ViewImports.cshtml
+- SportsStore/Pages/_ViewStart.cshtml
+
+Commit Message: fix module
+Date: 2026-03-14 14:00
+Files:
+- SportsStore/Program.cs
+- SportsStore/Properties/launchSettings.json
+
+Commit Message: add config
+Date: 2026-03-14 22:00
+Files:
+- SportsStore/SportsStore.csproj
+- SportsStore/Views/Account/Login.cshtml
+
+Commit Message: add component
+Date: 2026-03-15 11:00
+Files:
+- SportsStore/Views/Home/Index.cshtml
+- SportsStore/Views/Order/Checkout.cshtml
+- SportsStore/Views/Shared/Components/CartSummary/Default.cshtml
+
+Commit Message: add component
+Date: 2026-03-15 17:00
+Files:
+- SportsStore/Views/Shared/Components/CartSummary/Default.cshtml.cs
+- SportsStore/Views/Shared/Components/NavigationMenu/Default.cshtml
+- SportsStore/Views/Shared/ProductSummary.cshtml
+- SportsStore/Views/Shared/_Layout.cshtml
+
+Commit Message: fix component
+Date: 2026-03-17 17:00
+Files:
+- SportsStore/Views/_ViewImports.cshtml
+- SportsStore/Views/_ViewStart.cshtml
+- SportsStore/appsettings.Development.json
+
+Commit Message: remove config
+Date: 2026-03-18 17:00
+Files:
+- SportsStore/appsettings.Production.json
+- SportsStore/appsettings.json
+- SportsStore/docker-compose.yml
+- SportsStore/libman.json
+
+Commit Message: update style
+Date: 2026-03-19 01:00
+Files:
+- SportsStore/wwwroot/lib/bootstrap/css/bootstrap-grid.css
+- SportsStore/wwwroot/lib/bootstrap/css/bootstrap-grid.css.map
+
+Commit Message: update style
+Date: 2026-03-20 01:00
+Files:
+- SportsStore/wwwroot/lib/bootstrap/css/bootstrap-grid.min.css
+- SportsStore/wwwroot/lib/bootstrap/css/bootstrap-grid.min.css.map
+- SportsStore/wwwroot/lib/bootstrap/css/bootstrap-grid.rtl.css
+
+Commit Message: refactor module
+Date: 2026-03-20 14:00
+Files:
+- SportsStore/wwwroot/lib/bootstrap/css/bootstrap-grid.rtl.css.map
+- SportsStore/wwwroot/lib/bootstrap/css/bootstrap-grid.rtl.min.css
+- SportsStore/wwwroot/lib/bootstrap/css/bootstrap-grid.rtl.min.css.map
+
+Commit Message: fix style
+Date: 2026-03-21 14:00
+Files:
+- SportsStore/wwwroot/lib/bootstrap/css/bootstrap-reboot.css
+- SportsStore/wwwroot/lib/bootstrap/css/bootstrap-reboot.css.map
+- SportsStore/wwwroot/lib/bootstrap/css/bootstrap-reboot.min.css
+
+Commit Message: add api
+Date: 2026-03-21 20:00
+Files:
+- SportsStore/wwwroot/lib/bootstrap/css/bootstrap-reboot.min.css.map
+- SportsStore/wwwroot/lib/bootstrap/css/bootstrap-reboot.rtl.css
+- SportsStore/wwwroot/lib/bootstrap/css/bootstrap-reboot.rtl.css.map
+
+Commit Message: remove style
+Date: 2026-03-22 04:00
+Files:
+- SportsStore/wwwroot/lib/bootstrap/css/bootstrap-reboot.rtl.min.css
+- SportsStore/wwwroot/lib/bootstrap/css/bootstrap-reboot.rtl.min.css.map
+- SportsStore/wwwroot/lib/bootstrap/css/bootstrap-utilities.css
+
+Commit Message: refactor config
+Date: 2026-03-22 17:00
+Files:
+- SportsStore/wwwroot/lib/bootstrap/css/bootstrap-utilities.css.map
+- SportsStore/wwwroot/lib/bootstrap/css/bootstrap-utilities.min.css
+- SportsStore/wwwroot/lib/bootstrap/css/bootstrap-utilities.min.css.map
+- SportsStore/wwwroot/lib/bootstrap/css/bootstrap-utilities.rtl.css
+
+Commit Message: fix module
+Date: 2026-03-23 01:00
+Files:
+- SportsStore/wwwroot/lib/bootstrap/css/bootstrap-utilities.rtl.css.map
+- SportsStore/wwwroot/lib/bootstrap/css/bootstrap-utilities.rtl.min.css
+- SportsStore/wwwroot/lib/bootstrap/css/bootstrap-utilities.rtl.min.css.map
+
+Commit Message: add style
+Date: 2026-03-23 07:00
+Files:
+- SportsStore/wwwroot/lib/bootstrap/css/bootstrap.css
+- SportsStore/wwwroot/lib/bootstrap/css/bootstrap.css.map
+
+Commit Message: refactor style
+Date: 2026-03-23 13:00
+Files:
+- SportsStore/wwwroot/lib/bootstrap/css/bootstrap.min.css
+- SportsStore/wwwroot/lib/bootstrap/css/bootstrap.min.css.map
+
+Commit Message: refactor style
+Date: 2026-03-23 19:00
+Files:
+- SportsStore/wwwroot/lib/bootstrap/css/bootstrap.rtl.css
+- SportsStore/wwwroot/lib/bootstrap/css/bootstrap.rtl.css.map
+- SportsStore/wwwroot/lib/bootstrap/css/bootstrap.rtl.min.css
+
+Commit Message: refactor component
+Date: 2026-03-24 03:00
+Files:
+- SportsStore/wwwroot/lib/bootstrap/css/bootstrap.rtl.min.css.map
+- SportsStore/wwwroot/lib/bootstrap/js/bootstrap.bundle.js
+
+Commit Message: improve style
+Date: 2026-03-26 03:00
+Files:
+- SportsStore/wwwroot/lib/bootstrap/js/bootstrap.bundle.js.map
+- SportsStore/wwwroot/lib/bootstrap/js/bootstrap.bundle.min.js
+
+Commit Message: add config
+Date: 2026-03-27 03:00
+Files:
+- SportsStore/wwwroot/lib/bootstrap/js/bootstrap.bundle.min.js.map
+- SportsStore/wwwroot/lib/bootstrap/js/bootstrap.esm.js
+
+Commit Message: fix module
+Date: 2026-03-27 09:00
+Files:
+- SportsStore/wwwroot/lib/bootstrap/js/bootstrap.esm.js.map
+- SportsStore/wwwroot/lib/bootstrap/js/bootstrap.esm.min.js
+- SportsStore/wwwroot/lib/bootstrap/js/bootstrap.esm.min.js.map
+
+Commit Message: refactor api
+Date: 2026-03-29 09:00
+Files:
+- SportsStore/wwwroot/lib/bootstrap/js/bootstrap.js
+- SportsStore/wwwroot/lib/bootstrap/js/bootstrap.js.map
+- SportsStore/wwwroot/lib/bootstrap/js/bootstrap.min.js
+
+Commit Message: improve component
+Date: 2026-03-29 17:00
+Files:
+- SportsStore/wwwroot/lib/bootstrap/js/bootstrap.min.js.map
+- SportsStore/wwwroot/lib/bootstrap/scss/_accordion.scss
+- SportsStore/wwwroot/lib/bootstrap/scss/_alert.scss
+
+Commit Message: refactor style
+Date: 2026-03-30 01:00
+Files:
+- SportsStore/wwwroot/lib/bootstrap/scss/_badge.scss
+- SportsStore/wwwroot/lib/bootstrap/scss/_breadcrumb.scss
+
+Commit Message: update style
+Date: 2026-03-30 14:00
+Files:
+- SportsStore/wwwroot/lib/bootstrap/scss/_button-group.scss
+- SportsStore/wwwroot/lib/bootstrap/scss/_buttons.scss
+- SportsStore/wwwroot/lib/bootstrap/scss/_card.scss
+
+Commit Message: refactor style
+Date: 2026-03-30 20:00
+Files:
+- SportsStore/wwwroot/lib/bootstrap/scss/_carousel.scss
+- SportsStore/wwwroot/lib/bootstrap/scss/_close.scss
+- SportsStore/wwwroot/lib/bootstrap/scss/_containers.scss
+- SportsStore/wwwroot/lib/bootstrap/scss/_dropdown.scss
+
+Commit Message: remove style
+Date: 2026-03-31 09:00
+Files:
+- SportsStore/wwwroot/lib/bootstrap/scss/_forms.scss
+- SportsStore/wwwroot/lib/bootstrap/scss/_functions.scss
+
+Commit Message: add style
+Date: 2026-04-01 09:00
+Files:
+- SportsStore/wwwroot/lib/bootstrap/scss/_grid.scss
+- SportsStore/wwwroot/lib/bootstrap/scss/_helpers.scss
+
+Commit Message: remove style
+Date: 2026-04-03 09:00
+Files:
+- SportsStore/wwwroot/lib/bootstrap/scss/_images.scss
+- SportsStore/wwwroot/lib/bootstrap/scss/_list-group.scss
+- SportsStore/wwwroot/lib/bootstrap/scss/_mixins.scss
+
+Commit Message: improve style
+Date: 2026-04-05 09:00
+Files:
+- SportsStore/wwwroot/lib/bootstrap/scss/_modal.scss
+- SportsStore/wwwroot/lib/bootstrap/scss/_nav.scss
+
+Commit Message: improve style
+Date: 2026-04-05 15:00
+Files:
+- SportsStore/wwwroot/lib/bootstrap/scss/_navbar.scss
+- SportsStore/wwwroot/lib/bootstrap/scss/_offcanvas.scss
+- SportsStore/wwwroot/lib/bootstrap/scss/_pagination.scss
+- SportsStore/wwwroot/lib/bootstrap/scss/_placeholders.scss
+
+Commit Message: refactor style
+Date: 2026-04-06 04:00
+Files:
+- SportsStore/wwwroot/lib/bootstrap/scss/_popover.scss
+- SportsStore/wwwroot/lib/bootstrap/scss/_progress.scss
+
+Commit Message: improve style
+Date: 2026-04-06 10:00
+Files:
+- SportsStore/wwwroot/lib/bootstrap/scss/_reboot.scss
+- SportsStore/wwwroot/lib/bootstrap/scss/_root.scss
+- SportsStore/wwwroot/lib/bootstrap/scss/_spinners.scss
+- SportsStore/wwwroot/lib/bootstrap/scss/_tables.scss
+
+Commit Message: fix style
+Date: 2026-04-07 10:00
+Files:
+- SportsStore/wwwroot/lib/bootstrap/scss/_toasts.scss
+- SportsStore/wwwroot/lib/bootstrap/scss/_tooltip.scss
+- SportsStore/wwwroot/lib/bootstrap/scss/_transitions.scss
+- SportsStore/wwwroot/lib/bootstrap/scss/_type.scss
+
+Commit Message: refactor style
+Date: 2026-04-08 10:00
+Files:
+- SportsStore/wwwroot/lib/bootstrap/scss/_utilities.scss
+- SportsStore/wwwroot/lib/bootstrap/scss/_variables.scss
+
+Commit Message: update style
+Date: 2026-04-08 16:00
+Files:
+- SportsStore/wwwroot/lib/bootstrap/scss/bootstrap-grid.scss
+- SportsStore/wwwroot/lib/bootstrap/scss/bootstrap-reboot.scss
+- SportsStore/wwwroot/lib/bootstrap/scss/bootstrap-utilities.scss
+
+Commit Message: fix style
+Date: 2026-04-09 16:00
+Files:
+- SportsStore/wwwroot/lib/bootstrap/scss/bootstrap.scss
+- SportsStore/wwwroot/lib/bootstrap/scss/forms/_floating-labels.scss
+- SportsStore/wwwroot/lib/bootstrap/scss/forms/_form-check.scss
+
+Commit Message: refactor style
+Date: 2026-04-10 05:00
+Files:
+- SportsStore/wwwroot/lib/bootstrap/scss/forms/_form-control.scss
+- SportsStore/wwwroot/lib/bootstrap/scss/forms/_form-range.scss
+- SportsStore/wwwroot/lib/bootstrap/scss/forms/_form-select.scss
+
+Commit Message: remove style
+Date: 2026-04-10 13:00
+Files:
+- SportsStore/wwwroot/lib/bootstrap/scss/forms/_form-text.scss
+- SportsStore/wwwroot/lib/bootstrap/scss/forms/_input-group.scss
+- SportsStore/wwwroot/lib/bootstrap/scss/forms/_labels.scss
+- SportsStore/wwwroot/lib/bootstrap/scss/forms/_validation.scss
+
+Commit Message: update style
+Date: 2026-04-11 13:00
+Files:
+- SportsStore/wwwroot/lib/bootstrap/scss/helpers/_clearfix.scss
+- SportsStore/wwwroot/lib/bootstrap/scss/helpers/_colored-links.scss
+- SportsStore/wwwroot/lib/bootstrap/scss/helpers/_position.scss
+
+Commit Message: add style
+Date: 2026-04-11 19:00
+Files:
+- SportsStore/wwwroot/lib/bootstrap/scss/helpers/_ratio.scss
+- SportsStore/wwwroot/lib/bootstrap/scss/helpers/_stacks.scss
+- SportsStore/wwwroot/lib/bootstrap/scss/helpers/_stretched-link.scss
+- SportsStore/wwwroot/lib/bootstrap/scss/helpers/_text-truncation.scss
+
+Commit Message: remove style
+Date: 2026-04-13 19:00
+Files:
+- SportsStore/wwwroot/lib/bootstrap/scss/helpers/_visually-hidden.scss
+- SportsStore/wwwroot/lib/bootstrap/scss/helpers/_vr.scss
+- SportsStore/wwwroot/lib/bootstrap/scss/mixins/_alert.scss
+- SportsStore/wwwroot/lib/bootstrap/scss/mixins/_backdrop.scss
+
+Commit Message: update style
+Date: 2026-04-14 03:00
+Files:
+- SportsStore/wwwroot/lib/bootstrap/scss/mixins/_border-radius.scss
+- SportsStore/wwwroot/lib/bootstrap/scss/mixins/_box-shadow.scss
+
+Commit Message: fix style
+Date: 2026-04-14 09:00
+Files:
+- SportsStore/wwwroot/lib/bootstrap/scss/mixins/_breakpoints.scss
+- SportsStore/wwwroot/lib/bootstrap/scss/mixins/_buttons.scss
+- SportsStore/wwwroot/lib/bootstrap/scss/mixins/_caret.scss
+
+Commit Message: improve style
+Date: 2026-04-16 09:00
+Files:
+- SportsStore/wwwroot/lib/bootstrap/scss/mixins/_clearfix.scss
+- SportsStore/wwwroot/lib/bootstrap/scss/mixins/_color-scheme.scss
+
+Commit Message: add style
+Date: 2026-04-16 22:00
+Files:
+- SportsStore/wwwroot/lib/bootstrap/scss/mixins/_container.scss
+- SportsStore/wwwroot/lib/bootstrap/scss/mixins/_deprecate.scss
+
+Commit Message: remove style
+Date: 2026-04-17 22:00
+Files:
+- SportsStore/wwwroot/lib/bootstrap/scss/mixins/_forms.scss
+- SportsStore/wwwroot/lib/bootstrap/scss/mixins/_gradients.scss
+- SportsStore/wwwroot/lib/bootstrap/scss/mixins/_grid.scss
+- SportsStore/wwwroot/lib/bootstrap/scss/mixins/_image.scss
+
+Commit Message: add style
+Date: 2026-04-18 22:00
+Files:
+- SportsStore/wwwroot/lib/bootstrap/scss/mixins/_list-group.scss
+- SportsStore/wwwroot/lib/bootstrap/scss/mixins/_lists.scss
+
+Commit Message: refactor style
+Date: 2026-04-20 22:00
+Files:
+- SportsStore/wwwroot/lib/bootstrap/scss/mixins/_pagination.scss
+- SportsStore/wwwroot/lib/bootstrap/scss/mixins/_reset-text.scss
+
+Commit Message: refactor style
+Date: 2026-04-21 22:00
+Files:
+- SportsStore/wwwroot/lib/bootstrap/scss/mixins/_resize.scss
+- SportsStore/wwwroot/lib/bootstrap/scss/mixins/_table-variants.scss
+- SportsStore/wwwroot/lib/bootstrap/scss/mixins/_text-truncate.scss
+- SportsStore/wwwroot/lib/bootstrap/scss/mixins/_transition.scss
+
+Commit Message: add style
+Date: 2026-04-22 11:00
+Files:
+- SportsStore/wwwroot/lib/bootstrap/scss/mixins/_utilities.scss
+- SportsStore/wwwroot/lib/bootstrap/scss/mixins/_visually-hidden.scss
+- SportsStore/wwwroot/lib/bootstrap/scss/utilities/_api.scss
+
+Commit Message: improve style
+Date: 2026-04-23 00:00
+Files:
+- SportsStore/wwwroot/lib/bootstrap/scss/vendor/_rfs.scss
+- SportsStore/wwwroot/lib/font-awesome/css/all.css
+- SportsStore/wwwroot/lib/font-awesome/css/all.min.css
+
+Commit Message: refactor style
+Date: 2026-04-23 13:00
+Files:
+- SportsStore/wwwroot/lib/font-awesome/css/brands.css
+- SportsStore/wwwroot/lib/font-awesome/css/brands.min.css
+
+Commit Message: fix style
+Date: 2026-04-25 13:00
+Files:
+- SportsStore/wwwroot/lib/font-awesome/css/fontawesome.css
+- SportsStore/wwwroot/lib/font-awesome/css/fontawesome.min.css
+- SportsStore/wwwroot/lib/font-awesome/css/regular.css
+- SportsStore/wwwroot/lib/font-awesome/css/regular.min.css
+
+Commit Message: add style
+Date: 2026-04-26 02:00
+Files:
+- SportsStore/wwwroot/lib/font-awesome/css/solid.css
+- SportsStore/wwwroot/lib/font-awesome/css/solid.min.css
+- SportsStore/wwwroot/lib/font-awesome/css/svg-with-js.css
+
+Commit Message: add style
+Date: 2026-04-28 02:00
+Files:
+- SportsStore/wwwroot/lib/font-awesome/css/svg-with-js.min.css
+- SportsStore/wwwroot/lib/font-awesome/css/v4-shims.css
+- SportsStore/wwwroot/lib/font-awesome/css/v4-shims.min.css
+
+Commit Message: improve docs
+Date: 2026-04-29 02:00
+Files:
+- SportsStore/wwwroot/lib/font-awesome/js/all.js
+- SportsStore/wwwroot/lib/font-awesome/js/all.min.js
+- SportsStore/wwwroot/lib/font-awesome/js/brands.js
+- SportsStore/wwwroot/lib/font-awesome/js/brands.min.js
+
+Commit Message: add config
+Date: 2026-04-29 08:00
+Files:
+- SportsStore/wwwroot/lib/font-awesome/js/conflict-detection.js
+- SportsStore/wwwroot/lib/font-awesome/js/conflict-detection.min.js
+- SportsStore/wwwroot/lib/font-awesome/js/fontawesome.js
+
+Commit Message: remove component
+Date: 2026-05-01 08:00
+Files:
+- SportsStore/wwwroot/lib/font-awesome/js/fontawesome.min.js
+- SportsStore/wwwroot/lib/font-awesome/js/regular.js
+
+Commit Message: update module
+Date: 2026-05-03 08:00
+Files:
+- SportsStore/wwwroot/lib/font-awesome/js/regular.min.js
+- SportsStore/wwwroot/lib/font-awesome/js/solid.js
+
+Commit Message: fix style
+Date: 2026-05-03 14:00
+Files:
+- SportsStore/wwwroot/lib/font-awesome/js/solid.min.js
+- SportsStore/wwwroot/lib/font-awesome/js/v4-shims.js
+
+Commit Message: update component
+Date: 2026-05-05 14:00
+Files:
+- SportsStore/wwwroot/lib/font-awesome/js/v4-shims.min.js
+- SportsStore/wwwroot/lib/font-awesome/sprites/brands.svg
+- SportsStore/wwwroot/lib/font-awesome/sprites/regular.svg
+- SportsStore/wwwroot/lib/font-awesome/sprites/solid.svg
+
+Commit Message: improve style
+Date: 2026-05-05 22:00
+Files:
+- SportsStore/wwwroot/lib/font-awesome/webfonts/fa-brands-400.eot
+- SportsStore/wwwroot/lib/font-awesome/webfonts/fa-brands-400.svg
+
+Commit Message: remove style
+Date: 2026-05-07 22:00
+Files:
+- SportsStore/wwwroot/lib/font-awesome/webfonts/fa-brands-400.ttf
+- SportsStore/wwwroot/lib/font-awesome/webfonts/fa-brands-400.woff
+- SportsStore/wwwroot/lib/font-awesome/webfonts/fa-brands-400.woff2
+- SportsStore/wwwroot/lib/font-awesome/webfonts/fa-regular-400.eot
+
+Commit Message: refactor style
+Date: 2026-05-08 22:00
+Files:
+- SportsStore/wwwroot/lib/font-awesome/webfonts/fa-regular-400.svg
+- SportsStore/wwwroot/lib/font-awesome/webfonts/fa-regular-400.ttf
+- SportsStore/wwwroot/lib/font-awesome/webfonts/fa-regular-400.woff
+- SportsStore/wwwroot/lib/font-awesome/webfonts/fa-regular-400.woff2
+
+Commit Message: improve style
+Date: 2026-05-09 22:00
+Files:
+- SportsStore/wwwroot/lib/font-awesome/webfonts/fa-solid-900.eot
+- SportsStore/wwwroot/lib/font-awesome/webfonts/fa-solid-900.svg
+- SportsStore/wwwroot/lib/font-awesome/webfonts/fa-solid-900.ttf
+- SportsStore/wwwroot/lib/font-awesome/webfonts/fa-solid-900.woff
+
+Commit Message: add style
+Date: 2026-05-10 04:00
+Files:
+- SportsStore/wwwroot/lib/font-awesome/webfonts/fa-solid-900.woff2
+- .gitattributes
+- .gitignore
+
