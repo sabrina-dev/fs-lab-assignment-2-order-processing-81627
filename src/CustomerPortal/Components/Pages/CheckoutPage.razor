@@ -1,0 +1,100 @@
+@page "/checkout"
+@inject ShoppingCartState CartState
+@inject OrderApiClient ApiClient
+@inject NavigationManager NavigationManager
+
+<PageTitle>Checkout</PageTitle>
+
+<section class="panel checkout-grid">
+    <div>
+        <p class="section-kicker">Checkout</p>
+        <h2>Submit your order into the async pipeline.</h2>
+
+        @if (!string.IsNullOrWhiteSpace(_error))
+        {
+            <p class="error-text">@_error</p>
+        }
+
+        <EditForm Model="_checkout" OnValidSubmit="SubmitAsync" class="checkout-form">
+            <DataAnnotationsValidator />
+            <ValidationSummary />
+
+            <label>Name <InputText @bind-Value="_checkout.CustomerName" /></label>
+            <label>Email <InputText @bind-Value="_checkout.CustomerEmail" /></label>
+            <label>Card Last 4 <InputText @bind-Value="_checkout.CardLast4" /></label>
+            <label>Payment Token <InputText @bind-Value="_checkout.PaymentMethodToken" /></label>
+            <label>Address Line 1 <InputText @bind-Value="_checkout.ShippingAddress.Line1" /></label>
+            <label>Address Line 2 <InputText @bind-Value="_checkout.ShippingAddress.Line2" /></label>
+            <div class="field-row">
+                <label>City <InputText @bind-Value="_checkout.ShippingAddress.City" /></label>
+                <label>State <InputText @bind-Value="_checkout.ShippingAddress.State" /></label>
+            </div>
+            <div class="field-row">
+                <label>Postal Code <InputText @bind-Value="_checkout.ShippingAddress.PostalCode" /></label>
+                <label>Country <InputText @bind-Value="_checkout.ShippingAddress.Country" /></label>
+            </div>
+
+            <button class="button button-primary" type="submit" disabled="@(_submitting || CartState.Items.Count == 0)">
+                @(_submitting ? "Submitting..." : "Submit order")
+            </button>
+        </EditForm>
+    </div>
+
+    <aside class="detail-card">
+        <h3>Order Summary</h3>
+        @if (CartState.Items.Count == 0)
+        {
+            <p>Add items to your cart before checking out.</p>
+        }
+        else
+        {
+            @foreach (var item in CartState.Items)
+            {
+                <div class="detail-row"><span>@item.ProductName x @item.Quantity</span><strong>@item.LineTotal.ToString("C")</strong></div>
+            }
+            <div class="summary-band compact">
+                <span>Total</span>
+                <strong>@CartState.TotalAmount.ToString("C")</strong>
+            </div>
+        }
+    </aside>
+</section>
+
+@code {
+    private CheckoutInputModel _checkout = new();
+    private bool _submitting;
+    private string? _error;
+
+    private async Task SubmitAsync()
+    {
+        if (CartState.Items.Count == 0)
+        {
+            _error = "Your cart is empty.";
+            return;
+        }
+
+        try
+        {
+            _submitting = true;
+            _error = null;
+
+            var response = await ApiClient.CheckoutAsync(_checkout, CartState.Items, CartState.CustomerId, CancellationToken.None);
+            if (response is null)
+            {
+                _error = "Checkout did not return an order reference.";
+                return;
+            }
+
+            CartState.Clear();
+            NavigationManager.NavigateTo($"/orders/confirmation/{response.OrderId}");
+        }
+        catch (Exception exception)
+        {
+            _error = exception.Message;
+        }
+        finally
+        {
+            _submitting = false;
+        }
+    }
+}

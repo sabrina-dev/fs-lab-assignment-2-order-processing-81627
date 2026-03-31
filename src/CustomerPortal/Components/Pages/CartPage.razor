@@ -1,0 +1,75 @@
+@page "/cart"
+@implements IDisposable
+@inject ShoppingCartState CartState
+
+<PageTitle>Shopping Cart</PageTitle>
+
+<section class="panel">
+    <div class="section-header">
+        <div>
+            <p class="section-kicker">Shopping Cart</p>
+            <h2>Review quantities before checkout.</h2>
+        </div>
+        <a class="button button-secondary" href="/checkout">Proceed to checkout</a>
+    </div>
+
+    @if (CartState.Items.Count == 0)
+    {
+        <p>Your cart is empty. Add products from the catalog to continue.</p>
+    }
+    else
+    {
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Unit Price</th>
+                    <th>Quantity</th>
+                    <th>Total</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in CartState.Items)
+                {
+                    <tr>
+                        <td>@item.ProductName</td>
+                        <td>@item.UnitPrice.ToString("C")</td>
+                        <td>
+                            <input class="qty-input" type="number" min="1" value="@item.Quantity" @onchange="eventArgs => UpdateQuantity(item.ProductId, eventArgs)" />
+                        </td>
+                        <td>@item.LineTotal.ToString("C")</td>
+                        <td><button class="button button-ghost" @onclick="() => CartState.Remove(item.ProductId)">Remove</button></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <div class="summary-band">
+            <span>Total</span>
+            <strong>@CartState.TotalAmount.ToString("C")</strong>
+        </div>
+    }
+</section>
+
+@code {
+    protected override void OnInitialized()
+    {
+        CartState.Changed += HandleChanged;
+    }
+
+    private void UpdateQuantity(Guid productId, ChangeEventArgs eventArgs)
+    {
+        if (int.TryParse(eventArgs.Value?.ToString(), out var quantity))
+        {
+            CartState.SetQuantity(productId, quantity);
+        }
+    }
+
+    private void HandleChanged() => InvokeAsync(StateHasChanged);
+
+    public void Dispose()
+    {
+        CartState.Changed -= HandleChanged;
+    }
+}
