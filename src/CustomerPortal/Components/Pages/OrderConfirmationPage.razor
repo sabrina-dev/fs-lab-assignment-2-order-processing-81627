@@ -1,0 +1,40 @@
+@page "/orders/confirmation/{OrderId:guid}"
+@inject OrderApiClient ApiClient
+
+<PageTitle>Order Confirmation</PageTitle>
+
+<section class="panel">
+    <p class="section-kicker">Confirmation</p>
+    <h2>Your order has been submitted for async processing.</h2>
+
+    @if (_order is null)
+    {
+        <p>Loading order details...</p>
+    }
+    else
+    {
+        <div class="detail-grid">
+            <div class="detail-card">
+                <div class="detail-row"><span>Order Number</span><strong>@_order.OrderNumber</strong></div>
+                <div class="detail-row"><span>Status</span><strong>@_order.Status</strong></div>
+                <div class="detail-row"><span>Total</span><strong>@_order.TotalAmount.ToString("C")</strong></div>
+            </div>
+            <div class="card-actions stacked">
+                <a class="button button-primary" href="/orders/@OrderId/tracking">Track order</a>
+                <a class="button button-secondary" href="/orders">View all orders</a>
+            </div>
+        </div>
+    }
+</section>
+
+@code {
+    [Parameter]
+    public Guid OrderId { get; set; }
+
+    private OrderDetailsViewModel? _order;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        _order = await ApiClient.GetOrderAsync(OrderId, CancellationToken.None);
+    }
+}
