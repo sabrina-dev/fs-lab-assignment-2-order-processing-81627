@@ -1,4 +1,5 @@
 using Serilog;
+using Serilog.Context;
 using Stripe;
 using Microsoft.EntityFrameworkCore;
 using SportsStore.Models;
@@ -40,6 +41,22 @@ builder.Services.AddIdentity<IdentityUser, IdentityRole>()
 var stripeOptions = builder.Configuration.GetSection("Stripe").Get<StripeOptions>() ?? new StripeOptions();
 
 var app = builder.Build();
+
+app.Use(async (context, next) => {
+    var correlationId = context.TraceIdentifier ?? Guid.NewGuid().ToString();
+    if (string.IsNullOrWhiteSpace(context.TraceIdentifier)) {
+        context.TraceIdentifier = correlationId;
+    }
+
+    var userName = context.User?.Identity?.IsAuthenticated == true
+        ? context.User.Identity.Name ?? "unknown"
+        : "anonymous";
+
+    using (Serilog.Context.LogContext.PushProperty("CorrelationId", correlationId))
+    using (Serilog.Context.LogContext.PushProperty("UserName", userName)) {
+        await next();
+    }
+});
 
 if (app.Environment.IsProduction()) {
     app.UseExceptionHandler("/error");

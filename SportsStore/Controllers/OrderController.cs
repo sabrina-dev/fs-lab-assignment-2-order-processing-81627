@@ -23,7 +23,8 @@ namespace SportsStore.Controllers {
         }
 
         public ViewResult Checkout() {
-            logger.LogInformation("Checkout flow started");
+            logger.LogInformation("Checkout flow started for CorrelationId {CorrelationId}",
+                HttpContext.TraceIdentifier);
             return View(new Order());
         }
 
