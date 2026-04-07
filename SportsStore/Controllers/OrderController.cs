@@ -34,7 +34,7 @@ namespace SportsStore.Controllers {
                 ModelState.AddModelError("", "Sorry, your cart is empty!");
             }
             if (!ModelState.IsValid) {
-                logger.LogWarning("Checkout failed due to model validation errors for CorrelationId {CorrelationId}", HttpContext.TraceIdentifier);
+                logger.LogWarning("Checkout failed due to model validation errors for CorrelationId {CorrelationId}", HttpContext?.TraceIdentifier ?? "n/a");
                 return View(order);
             }
 

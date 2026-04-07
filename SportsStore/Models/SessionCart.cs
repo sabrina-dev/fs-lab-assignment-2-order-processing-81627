@@ -17,7 +17,7 @@ namespace SportsStore.Models {
         [JsonIgnore]
         public ISession? Session { get; set; }
 
-        public string CartId { get; set; } = Guid.NewGuid().ToString("N");
+        public new string CartId { get; set; } = Guid.NewGuid().ToString("N");
 
         public override void AddItem(Product product, int quantity) {
             base.AddItem(product, quantity);

@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Routing;
+using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
 using SportsStore.Models;
 using SportsStore.Pages;
@@ -32,7 +33,7 @@ namespace SportsStore.Tests {
             testCart.AddItem(p2, 1);
 
             // Action
-            CartModel cartModel = new CartModel(mockRepo.Object, testCart);
+            CartModel cartModel = new CartModel(mockRepo.Object, testCart, NullLogger<CartModel>.Instance);
             cartModel.OnGet("myUrl");
 
             //Assert
@@ -52,7 +53,7 @@ namespace SportsStore.Tests {
             Cart testCart = new Cart();
 
             // Action
-            CartModel cartModel = new CartModel(mockRepo.Object, testCart);
+            CartModel cartModel = new CartModel(mockRepo.Object, testCart, NullLogger<CartModel>.Instance);
             cartModel.OnPost(1, "myUrl");
 
             //Assert
