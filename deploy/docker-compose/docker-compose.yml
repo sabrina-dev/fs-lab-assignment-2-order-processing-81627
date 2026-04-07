@@ -1,0 +1,141 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: distributed-sqlserver
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: "Developer"
+      MSSQL_SA_PASSWORD: "Your_password123"
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver-data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "grep -q \"SQL Server is now ready for client connections\" /var/opt/mssql/log/errorlog"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    container_name: rabbitmq
+    hostname: rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  order-management-api:
+    build:
+      context: ../..
+      dockerfile: src/OrderManagement/OrderManagement.Api/Dockerfile
+    container_name: order-management-api
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    ports:
+      - "5214:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__OrderManagementDb: Server=sqlserver,1433;Database=ordermanagementdb;User Id=sa;Password=Your_password123;TrustServerCertificate=True;Encrypt=False
+      RabbitMq__HostName: rabbitmq
+      RabbitMq__Port: 5672
+      RabbitMq__UserName: guest
+      RabbitMq__Password: guest
+
+  inventory-service:
+    build:
+      context: ../..
+      dockerfile: src/Inventory/Inventory.Service/Dockerfile
+    container_name: inventory-service
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    ports:
+      - "5179:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__InventoryDb: Server=sqlserver,1433;Database=inventorydb;User Id=sa;Password=Your_password123;TrustServerCertificate=True;Encrypt=False
+      RabbitMq__HostName: rabbitmq
+      RabbitMq__Port: 5672
+      RabbitMq__UserName: guest
+      RabbitMq__Password: guest
+
+  payment-service:
+    build:
+      context: ../..
+      dockerfile: src/Payment/Payment.Service/Dockerfile
+    container_name: payment-service
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    ports:
+      - "5088:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__PaymentDb: Server=sqlserver,1433;Database=paymentdb;User Id=sa;Password=Your_password123;TrustServerCertificate=True;Encrypt=False
+      RabbitMq__HostName: rabbitmq
+      RabbitMq__Port: 5672
+      RabbitMq__UserName: guest
+      RabbitMq__Password: guest
+
+  shipping-service:
+    build:
+      context: ../..
+      dockerfile: src/Shipping/Shipping.Service/Dockerfile
+    container_name: shipping-service
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    ports:
+      - "5098:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__ShippingDb: Server=sqlserver,1433;Database=shippingdb;User Id=sa;Password=Your_password123;TrustServerCertificate=True;Encrypt=False
+      RabbitMq__HostName: rabbitmq
+      RabbitMq__Port: 5672
+      RabbitMq__UserName: guest
+      RabbitMq__Password: guest
+
+  customer-portal:
+    build:
+      context: ../..
+      dockerfile: src/CustomerPortal/Dockerfile
+    container_name: customer-portal
+    depends_on:
+      order-management-api:
+        condition: service_started
+    ports:
+      - "5114:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      OrderApi__BaseUrl: http://order-management-api:8080
+
+  admin-dashboard:
+    build:
+      context: ../..
+      dockerfile: src/AdminDashboard/Dockerfile
+    container_name: admin-dashboard
+    depends_on:
+      order-management-api:
+        condition: service_started
+    ports:
+      - "5180:8080"
+
+volumes:
+  sqlserver-data:
