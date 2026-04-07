@@ -1,16 +1,18 @@
 using Serilog;
+using Serilog.Context;
 using Stripe;
 using Microsoft.EntityFrameworkCore;
 using SportsStore.Models;
 using SportsStore.Services;
-
 using Microsoft.AspNetCore.Identity;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Configure Serilog
+// Configure Serilog with structured enrichment
 builder.Host.UseSerilog((context, configuration) =>
-    configuration.ReadFrom.Configuration(context.Configuration));
+    configuration.ReadFrom.Configuration(context.Configuration)
+        .Enrich.FromLogContext()
+        .Enrich.WithProperty("ServiceName", "SportsStore"));
 
 builder.Services.AddControllersWithViews();
 
@@ -37,12 +39,43 @@ builder.Services.AddDbContext<AppIdentityDbContext>(options =>
 builder.Services.AddIdentity<IdentityUser, IdentityRole>()
     .AddEntityFrameworkStores<AppIdentityDbContext>();
 
-StripeConfiguration.ApiKey = builder.Configuration["Stripe:SecretKey"];
+var stripeOptions = builder.Configuration.GetSection("Stripe").Get<StripeOptions>() ?? new StripeOptions();
 
 var app = builder.Build();
 
+app.Use(async (context, next) => {
+    var correlationId = context.TraceIdentifier ?? Guid.NewGuid().ToString();
+    if (string.IsNullOrWhiteSpace(context.TraceIdentifier)) {
+        context.TraceIdentifier = correlationId;
+    }
+
+    var userName = context.User?.Identity?.IsAuthenticated == true
+        ? context.User.Identity.Name ?? "unknown"
+        : "anonymous";
+
+    using (Serilog.Context.LogContext.PushProperty("CorrelationId", correlationId))
+    using (Serilog.Context.LogContext.PushProperty("UserName", userName)) {
+        await next();
+    }
+});
+
 if (app.Environment.IsProduction()) {
     app.UseExceptionHandler("/error");
+}
+
+if (!string.IsNullOrWhiteSpace(stripeOptions.SecretKey) &&
+    !stripeOptions.SecretKey.StartsWith("sk_test", StringComparison.OrdinalIgnoreCase)) {
+    throw new InvalidOperationException("Stripe secret key must be a test key (sk_test_...).");
+}
+if (!string.IsNullOrWhiteSpace(stripeOptions.PublishableKey) &&
+    !stripeOptions.PublishableKey.StartsWith("pk_test", StringComparison.OrdinalIgnoreCase)) {
+    throw new InvalidOperationException("Stripe publishable key must be a test key (pk_test_...).");
+}
+
+if (string.IsNullOrWhiteSpace(stripeOptions.SecretKey)) {
+    app.Logger.LogWarning("Stripe secret key missing; checkout will fail until Stripe__SecretKey is provided.");
+} else {
+    StripeConfiguration.ApiKey = stripeOptions.SecretKey;
 }
 
 app.UseRequestLocalization(opts => {
@@ -76,6 +109,10 @@ app.MapDefaultControllerRoute();
 app.MapRazorPages();
 app.MapBlazorHub();
 app.MapFallbackToPage("/admin/{*catchall}", "/Admin/Index");
+
+var boundUrls = app.Urls.Any() ? string.Join(", ", app.Urls) : "configured via environment";
+app.Logger.LogInformation("Application startup complete. Environment: {Environment}. Listening on: {Urls}",
+    app.Environment.EnvironmentName, boundUrls);
 
 SeedData.EnsurePopulated(app);
 IdentitySeedData.EnsurePopulated(app);

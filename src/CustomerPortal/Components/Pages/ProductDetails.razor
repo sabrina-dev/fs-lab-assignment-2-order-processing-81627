@@ -1,0 +1,48 @@
+@page "/products/{Id:guid}"
+@inject OrderApiClient ApiClient
+@inject ShoppingCartState CartState
+
+<PageTitle>Product Details</PageTitle>
+
+<section class="panel detail-shell">
+    @if (_loading)
+    {
+        <p>Loading product details...</p>
+    }
+    else if (_product is null)
+    {
+        <p class="error-text">Product not found.</p>
+    }
+    else
+    {
+        <div>
+            <p class="section-kicker">Product Details</p>
+            <h2>@_product.Name</h2>
+            <p class="product-sku">SKU: @_product.Sku</p>
+            <p class="product-detail-copy">This product is part of the distributed order processing demo and is fulfilled through inventory, payment, and shipping services.</p>
+        </div>
+        <aside class="detail-card">
+            <div class="detail-row"><span>Price</span><strong>@_product.Price.ToString("C")</strong></div>
+            <div class="detail-row"><span>Available</span><strong>@_product.AvailableQuantity</strong></div>
+            <div class="card-actions stacked">
+                <button class="button button-primary" @onclick="() => CartState.Add(_product)">Add to cart</button>
+                <a class="button button-secondary" href="/cart">Go to cart</a>
+            </div>
+        </aside>
+    }
+</section>
+
+@code {
+    [Parameter]
+    public Guid Id { get; set; }
+
+    private ProductViewModel? _product;
+    private bool _loading = true;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        _loading = true;
+        _product = await ApiClient.GetProductAsync(Id, CancellationToken.None);
+        _loading = false;
+    }
+}

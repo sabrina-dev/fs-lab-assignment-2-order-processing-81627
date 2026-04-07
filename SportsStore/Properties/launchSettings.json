@@ -10,13 +10,14 @@
   "profiles": {
     "SportsStore": {
       "commandName": "Project",
-      "dotnetRunMessages": true,
-      "launchBrowser": true,
-      "applicationUrl": "http://localhost:5000",
-      "environmentVariables": {
-        "ASPNETCORE_ENVIRONMENT": "Development"
-      }
-    },
+        "dotnetRunMessages": true,
+        "launchBrowser": true,
+        "applicationUrl": "http://localhost:5000",
+        "environmentVariables": {
+          "ASPNETCORE_ENVIRONMENT": "Development",
+          "Serilog__WriteTo__2__Args__serverUrl": "http://localhost:5341"
+        }
+      },
     "IIS Express": {
       "commandName": "IISExpress",
       "launchBrowser": true,

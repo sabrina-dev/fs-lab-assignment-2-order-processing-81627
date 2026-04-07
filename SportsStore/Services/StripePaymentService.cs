@@ -29,6 +29,16 @@ namespace SportsStore.Services {
                 Mode = "payment",
                 SuccessUrl = domain + $"/Order/PaymentSuccess?orderId={order.OrderID}&sessionId={{CHECKOUT_SESSION_ID}}",
                 CancelUrl = domain + $"/Order/PaymentCancel?orderId={order.OrderID}",
+                PaymentIntentData = new SessionPaymentIntentDataOptions {
+                    Metadata = new Dictionary<string, string> {
+                        { "orderId", order.OrderID.ToString() },
+                        { "tracking", order.PaymentTrackingToken }
+                    }
+                },
+                Metadata = new Dictionary<string, string> {
+                    { "orderId", order.OrderID.ToString() },
+                    { "tracking", order.PaymentTrackingToken }
+                }
             };
 
             try {
@@ -77,4 +87,3 @@ namespace SportsStore.Services {
         }
     }
 }
-

@@ -1,0 +1,60 @@
+@page "/orders"
+@inject OrderApiClient ApiClient
+@inject ShoppingCartState CartState
+
+<PageTitle>My Orders</PageTitle>
+
+<section class="panel">
+    <div class="section-header">
+        <div>
+            <p class="section-kicker">My Orders</p>
+            <h2>Review previous checkouts and their current state.</h2>
+        </div>
+        <button class="button button-secondary" @onclick="LoadAsync">Refresh</button>
+    </div>
+
+    @if (_orders.Count == 0)
+    {
+        <p>No orders found for the demo customer.</p>
+    }
+    else
+    {
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Order</th>
+                    <th>Status</th>
+                    <th>Total</th>
+                    <th>Placed</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var order in _orders)
+                {
+                    <tr>
+                        <td>@order.OrderNumber</td>
+                        <td><span class="status-pill">@order.Status</span></td>
+                        <td>@order.TotalAmount.ToString("C")</td>
+                        <td>@order.CreatedAtUtc.LocalDateTime.ToString("g")</td>
+                        <td><a class="button button-ghost" href="/orders/@order.Id/tracking">Track</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</section>
+
+@code {
+    private List<OrderListItemViewModel> _orders = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadAsync();
+    }
+
+    private async Task LoadAsync()
+    {
+        _orders = (await ApiClient.GetCustomerOrdersAsync(CartState.CustomerId, CancellationToken.None)).ToList();
+    }
+}

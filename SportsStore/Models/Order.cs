@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 
 namespace SportsStore.Models {
@@ -39,5 +40,21 @@ namespace SportsStore.Models {
 
         [BindNever]
         public string? SessionId { get; set; }
+
+        [BindNever]
+        public string? PaymentStatus { get; set; }
+
+        [BindNever]
+        [Column(TypeName = "decimal(18,2)")]
+        public decimal? PaymentAmount { get; set; }
+
+        [BindNever]
+        public string? PaymentCurrency { get; set; }
+
+        [BindNever]
+        public DateTimeOffset? PaymentCreatedAt { get; set; }
+
+        [BindNever]
+        public string PaymentTrackingToken { get; set; } = Guid.NewGuid().ToString();
     }
 }

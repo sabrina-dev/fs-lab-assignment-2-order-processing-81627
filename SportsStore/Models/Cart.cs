@@ -4,6 +4,8 @@
 
         public List<CartLine> Lines { get; set; } = new List<CartLine>();
 
+        public string CartId { get; set; } = Guid.NewGuid().ToString("N");
+
         public virtual void AddItem(Product product, int quantity) {
             CartLine? line = Lines
                 .Where(p => p.Product.ProductID == product.ProductID)

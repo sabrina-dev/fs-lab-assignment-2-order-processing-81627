@@ -1,0 +1,10 @@
+@Shipping.Service_HostAddress = http://localhost:5098
+
+GET {{Shipping.Service_HostAddress}}/api/shipments
+Accept: application/json
+
+###
+
+GET {{Shipping.Service_HostAddress}}/health
+
+###

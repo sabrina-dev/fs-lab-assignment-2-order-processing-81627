@@ -1,0 +1,10 @@
+@Inventory.Service_HostAddress = http://localhost:5179
+
+GET {{Inventory.Service_HostAddress}}/api/inventory
+Accept: application/json
+
+###
+
+GET {{Inventory.Service_HostAddress}}/health
+
+###

@@ -1,0 +1,10 @@
+@Payment.Service_HostAddress = http://localhost:5088
+
+GET {{Payment.Service_HostAddress}}/api/payments
+Accept: application/json
+
+###
+
+GET {{Payment.Service_HostAddress}}/health
+
+###
