@@ -11,7 +11,8 @@ var builder = WebApplication.CreateBuilder(args);
 // Configure Serilog with structured enrichment
 builder.Host.UseSerilog((context, configuration) =>
     configuration.ReadFrom.Configuration(context.Configuration)
-        .Enrich.FromLogContext());
+        .Enrich.FromLogContext()
+        .Enrich.WithProperty("ServiceName", "SportsStore"));
 
 builder.Services.AddControllersWithViews();
 
